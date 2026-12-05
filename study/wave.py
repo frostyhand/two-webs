@@ -123,6 +123,8 @@ SHOWN_PRICE_JS = r"""
   // Stock as a shopper sees it: sold-out wording near the top, and whether an add-to-cart control is enabled.
   const top = (document.body ? document.body.innerText : '').slice(0, 6000);
   const soldOut = /\b(sold out|out of stock|currently unavailable|no longer available|temporarily unavailable|product unavailable|not available in (?:the )?united states|vote to restock|notify me when (?:it'?s )?(?:back|available))\b/i.test(top);
+  // Wording that means the shopper cannot buy this item at all, whatever the cart button says.
+  const unavailable = /\b(not available in (?:the )?united states|product unavailable|no longer available|vote to restock|discontinued)\b/i.test(top);
   let cart = null, best = Infinity;
   for (const b of document.querySelectorAll('button, input[type=submit], a[role=button]')) {
     const bt = ((b.innerText || b.value || '') + ' ' + (b.getAttribute('aria-label') || '')).trim();
@@ -133,7 +135,7 @@ SHOWN_PRICE_JS = r"""
     if (d < best) { best = d; cart = !(b.disabled || b.getAttribute('aria-disabled') === 'true'); }
   }
   return {shown: live[0] || null, runner_up: live[1] || null, was: [...new Set(was)].slice(0, 5),
-          sold_out_text: soldOut, cart_enabled: cart,
+          sold_out_text: soldOut, unavailable_text: unavailable, cart_enabled: cart,
           n_candidates: cands.length, h1: (document.querySelector('h1')?.innerText || '').trim().slice(0, 120),
           ua: navigator.userAgent};
 }

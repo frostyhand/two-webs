@@ -18,10 +18,24 @@ IN_STOCK = {"InStock", "LimitedAvailability", "OnlineOnly", "PreOrder", "PreSale
 OUT_STOCK = {"OutOfStock", "SoldOut", "Discontinued"}
 
 
+FAR_MIN_FONT = 20  # a price far from the product title counts only if it is drawn large
+
+
+def trust_shown(rec: dict) -> dict:
+    """Drop a shown price read far from the product title in small type (related items, tier tables)."""
+    for arm in ("plain", "agent"):
+        pg = (rec.get(arm) or {}).get("page") or {}
+        sh = pg.get("shown")
+        if sh and sh.get("near") == 0 and (pg.get("h1") or "").strip() and (sh.get("font") or 0) < FAR_MIN_FONT:
+            pg["shown"] = None
+            pg["dropped_far_small"] = True
+    return rec
+
+
 def was_verdict(rec: dict) -> str | None:
     """Does the machine channel carry the reference price the shopper sees struck through?"""
     plain = rec.get("plain") or {}
-    if not view_ok(plain):
+    if not view_ok(plain) or not (plain.get("page") or {}).get("shown"):
         return None
     shown_was = (plain.get("page") or {}).get("was") or []
     mk = (rec.get("raw") or {}).get("markup") or plain.get("markup") or {}
@@ -45,7 +59,7 @@ def stock_verdict(rec: dict) -> str | None:
     # With variants the page shows one selection, so only an all-in or all-out markup is compared.
     all_in = all(a in IN_STOCK for a in av)
     all_out = all(a in OUT_STOCK for a in av)
-    shown_out = bool(page.get("sold_out_text")) and page.get("cart_enabled") is not True
+    shown_out = bool(page.get("unavailable_text")) or (bool(page.get("sold_out_text")) and page.get("cart_enabled") is not True)
     shown_in = page.get("cart_enabled") is True and not page.get("sold_out_text")
     if all_in and shown_out:
         return "markup_in_page_out"
@@ -93,7 +107,7 @@ def main():
         for line in open(f):
             if not line.strip():
                 continue
-            rec = json.loads(line)
+            rec = trust_shown(json.loads(line))
             v = verdict(rec)
             rows.append({"site": rec.get("site"), "platform": rec.get("platform"), "url": rec.get("url"),
                          "price": v["verdict"], "markup": v.get("markup"), "shown": v.get("shown"), "diff": v.get("diff"),
