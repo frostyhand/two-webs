@@ -19,7 +19,7 @@ Lead claim is the divergence measurement on commerce terms with dollar harm and 
 1. Frame: Chrome UX Report `country_us.202610`, origins ranked in the top 100k.
 2. Shops: origins whose HTTP Archive 2026-11-01 desktop crawl lists an `Ecommerce` technology (platform label kept).
 3. Product pages: up to 4 per shop sampled from the shop's own sitemaps; US paths only.
-4. Size: target 20,000 pages (public repo) or 2,500 (private fallback); stratified by platform and rank band; seed fixed in code.
+4. Size: the whole frame (18,908 origins after adult and non-shop filters), since the pilot yielded about 1.2 pages per shop (results/PILOT/NOTES.md); expected ~23k pages. Platform labels from HTTP Archive kept for stratified reporting.
 5. Sub-panel: the 1,367 Black Friday Price Truth pages, followed as a longitudinal pilot.
 
 ## Channels per page per wave
