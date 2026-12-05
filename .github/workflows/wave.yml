@@ -1,0 +1,95 @@
+# Two Webs: product-page discovery and/or a measurement wave, from US GitHub-hosted runners.
+# Every shard checks its own vantage point first and stops if it is not in the US.
+# Outputs are uploaded as artifacts; nothing is committed back.
+name: Two Webs wave
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "Wave label, e.g. PILOT or WA"
+        required: true
+      shops:
+        description: "Shop list for discovery (e.g. data/pilot-shops.csv)"
+        required: true
+      shards:
+        description: "Number of shards (1 to 20)"
+        required: false
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: two-webs-${{ inputs.wave }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      wave: ${{ steps.s.outputs.wave }}
+      shops: ${{ steps.s.outputs.shops }}
+    steps:
+      - id: s
+        env:
+          WAVE: ${{ inputs.wave }}
+          SHOPS: ${{ inputs.shops }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          [[ "$WAVE" =~ ^[A-Za-z0-9_-]{1,20}$ ]] || { echo "bad wave"; exit 1; }
+          [[ "$SHOPS" =~ ^data/[A-Za-z0-9_-]{1,40}\.csv$ ]] || { echo "bad shops path"; exit 1; }
+          [[ "$SHARDS" =~ ^([1-9]|1[0-9]|20)$ ]] || { echo "bad shards"; exit 1; }
+          echo "wave=$WAVE" >> "$GITHUB_OUTPUT"
+          echo "shops=$SHOPS" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($SHARDS))))")" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.setup.outputs.shards) }}
+    env:
+      W: ${{ needs.setup.outputs.wave }}
+      N: ${{ strategy.job-total }}
+      I: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chrome
+      - name: Vantage point
+        run: python study/vantage.py results/$W/vantage-$I.json
+      - name: Shard the shop list
+        run: |
+          mkdir -p results/$W
+          python3 - "${{ needs.setup.outputs.shops }}" "$I" "$N" > results/$W/shops-$I.csv <<'PY'
+          import sys
+          lines = open(sys.argv[1]).read().splitlines()
+          i, n = int(sys.argv[2]), int(sys.argv[3])
+          print(lines[0])
+          for k, l in enumerate(lines[1:]):
+              if k % n == i:
+                  print(l)
+          PY
+      - name: Discover product pages
+        run: python study/discover.py --list results/$W/shops-$I.csv --out results/$W/discover-$I.jsonl --concurrency 20
+      - name: Build page panel
+        run: python study/build_panel.py results/$W/discover-$I.jsonl results/$W/panel-$I.csv
+      - name: Measure
+        run: python study/wave.py --panel results/$W/panel-$I.csv --wave $W --out results/$W/wave-$I.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ env.W }}-shard-${{ matrix.shard }}
+          path: results/
+          retention-days: 90
