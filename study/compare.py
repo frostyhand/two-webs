@@ -42,12 +42,17 @@ def stock_verdict(rec: dict) -> str | None:
     av = mk.get("availability") or []
     if not av:
         return "no_markup_stock"
-    first = av[0]
-    shown_out = page.get("sold_out_text") and page.get("cart_enabled") is not True
-    if first in IN_STOCK and shown_out:
+    # With variants the page shows one selection, so only an all-in or all-out markup is compared.
+    all_in = all(a in IN_STOCK for a in av)
+    all_out = all(a in OUT_STOCK for a in av)
+    shown_out = bool(page.get("sold_out_text")) and page.get("cart_enabled") is not True
+    shown_in = page.get("cart_enabled") is True and not page.get("sold_out_text")
+    if all_in and shown_out:
         return "markup_in_page_out"
-    if first in OUT_STOCK and page.get("cart_enabled") is True and not page.get("sold_out_text"):
+    if all_out and shown_in:
         return "markup_out_page_in"
+    if not (all_in or all_out):
+        return "variants_mixed"
     return "agree_or_unclear"
 
 
@@ -56,7 +61,9 @@ def json_verdict(rec: dict) -> str | None:
     shown = ((rec.get("plain") or {}).get("page") or {}).get("shown")
     if j.get("price") is None or not shown:
         return None
-    return "match" if same(shown, j["price"]) else ("json_higher" if j["price"] > shown["value"] else "json_lower")
+    if same(shown, j["price"]) or any(same(shown, v) for v in j.get("variant_prices") or []):
+        return "match"  # .js "price" is the lowest variant; the page shows the selected one
+    return "json_higher" if j["price"] > shown["value"] else "json_lower"
 
 
 def agent_diff(rec: dict) -> str | None:

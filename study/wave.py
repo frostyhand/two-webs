@@ -44,8 +44,21 @@ SITE_CONCURRENCY = 4
 SHOWN_PRICE_JS = r"""
 () => {
   const RX = /(?:US\s*)?\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{2}))?/;
-  const BEFORE_BAD = /(payments? of|installments? of|pay in \d|or \d+ ?x|over|orders?|earn|save|saving|reward|credit|from|starting at|as low as|up to)\s*$/i;
-  const AFTER_BAD = /^\s*(\/\s?mo|per month|a month|\/month|off\b|\+|or more|back|in rewards|reward|credit|cash back)/i;
+  const BEFORE_BAD = /(payments? of|installments? of|pay in \d|or \d+ ?x|over|orders?|earn|save|saving|reward|credit|from|starting at|as low as|up to|with (?:coupon|code)|use code|buy \d+\+?)\s*$/i;
+  const AFTER_BAD = /^\s*(\/\s?mo|per month|a month|\/month|off\b|\+|or more|back|in rewards|reward|credit|cash back|\/\s?(?:ea|each|day|unit|ct|count|oz|lb|g|pc|piece|chew|serving)\b|each\b|per\b|a day|with (?:coupon|code))/i;
+  const BAD_BLOCK = /related|recommend|upsell|cross-?sell|you-may|may-also|also-like|complete-the|carousel|slider|bundle|tier|quantity-break|volume|coupon|promo|recently|frequently/i;
+  const inBadBlock = (el) => {
+    for (let e = el, i = 0; e && i < 10; e = e.parentElement, i++) {
+      if (e.tagName === 'TABLE') return true;
+      const k = ((typeof e.className === 'string' ? e.className : '') + ' ' + (e.id || '')).slice(0, 300);
+      if (BAD_BLOCK.test(k)) return true;
+    }
+    return false;
+  };
+  const h1el = document.querySelector('h1');
+  const h1r = h1el ? h1el.getBoundingClientRect() : null;
+  const h1y = h1r ? h1r.top + window.scrollY : null;
+  const h1x = h1r ? h1r.left : null;
   const PREFIX_OK = /^(?:sale|now|price|our price|sale price|regular price|reg\.?|was|today|current price|special price|offer|deal|your price|member price)?[:\s]*$/i;
   const struck = (el) => {
     for (let e = el, i = 0; e && i < 5; e = e.parentElement, i++) {
@@ -95,27 +108,29 @@ SHOWN_PRICE_JS = r"""
       if (AFTER_BAD.test(pt.slice(at + m[0].length, at + m[0].length + 20))) continue;
     }
     if (BEFORE_BAD.test(before) || AFTER_BAD.test(after)) continue;
+    if (inBadBlock(el)) continue;
     const dollars = m[1].replace(/,/g, '');
     const cents = m[2] || null;
     const value = parseFloat(dollars + '.' + (cents || '00'));
     if (!(value >= 0.5)) continue;
     cands.push({text: t, amount: m[0], value, digits: dollars + (cents || ''), cents_shown: !!cents,
-                font: Math.round(maxFont(el) * 10) / 10, y: Math.round(y), struck: struck(el)});
+                font: Math.round(maxFont(el) * 10) / 10, y: Math.round(y), struck: struck(el),
+                near: h1y === null ? 1 : ((y >= h1y - 150 && y <= h1y + 700 && Math.abs(r.left - h1x) < 500) ? 1 : 0)});
   }
   const live = cands.filter(c => !c.struck);
-  live.sort((a, b) => (b.font - a.font) || (a.y - b.y));
-  const was = cands.filter(c => c.struck).map(c => c.value);
+  live.sort((a, b) => (b.near - a.near) || (b.font - a.font) || (a.y - b.y));
+  const was = cands.filter(c => c.struck && c.near).map(c => c.value);
   // Stock as a shopper sees it: sold-out wording near the top, and whether an add-to-cart control is enabled.
   const top = (document.body ? document.body.innerText : '').slice(0, 6000);
-  const soldOut = /\b(sold out|out of stock|currently unavailable|no longer available|temporarily unavailable)\b/i.test(top);
-  let cart = null;
+  const soldOut = /\b(sold out|out of stock|currently unavailable|no longer available|temporarily unavailable|product unavailable|not available in (?:the )?united states|vote to restock|notify me when (?:it'?s )?(?:back|available))\b/i.test(top);
+  let cart = null, best = Infinity;
   for (const b of document.querySelectorAll('button, input[type=submit], a[role=button]')) {
     const bt = ((b.innerText || b.value || '') + ' ' + (b.getAttribute('aria-label') || '')).trim();
     if (!/add to (cart|bag|basket)|buy now/i.test(bt)) continue;
     const r = b.getBoundingClientRect();
-    if (r.width < 1 || r.height < 1) continue;
-    cart = !(b.disabled || b.getAttribute('aria-disabled') === 'true');
-    break;
+    if (r.width < 1 || r.height < 1 || inBadBlock(b)) continue;
+    const d = h1y === null ? 0 : Math.abs(r.top + window.scrollY - h1y);
+    if (d < best) { best = d; cart = !(b.disabled || b.getAttribute('aria-disabled') === 'true'); }
   }
   return {shown: live[0] || null, runner_up: live[1] || null, was: [...new Set(was)].slice(0, 5),
           sold_out_text: soldOut, cart_enabled: cart,

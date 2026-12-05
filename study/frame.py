@@ -20,6 +20,8 @@ PLATFORMS = ["Shopify", "WooCommerce", "Magento", "BigCommerce", "Salesforce Com
 ADULT = re.compile(r"porn|xxx|xhamster|xvideo|sex|adult|nsfw|onlyfans|cam(s|girl)|escort|hentai|fetish|beeg|brazzers", re.I)
 # Not shops: HTTP Archive's "Cart Functionality" fires on many media, sports and SaaS sites.
 NOT_SHOP = re.compile(r"\.(gov|edu|mil)$|news|sports|fantasy|weather|bank|credit|insurance|church", re.I)
+# Age-restricted shops (cannabis, vape, tobacco) are out of scope: a page check from a datacenter cannot pass their age gates.
+AGE_GATED = re.compile(r"cannabis|dispensar|weed|kush|\bbud|buds|thc|cbd|vape|vapor|smoke|tobacco|cigar|hookah|kratom", re.I)
 
 
 def label(techs: list[str]) -> str:
@@ -41,7 +43,7 @@ def main():
     rows = []
     for r in csv.DictReader(open(a.raw)):
         host = re.sub(r"^https?://", "", r["origin"])
-        if ADULT.search(host) or NOT_SHOP.search(host):
+        if ADULT.search(host) or NOT_SHOP.search(host) or AGE_GATED.search(host):
             continue
         techs = [t for t in r["ecommerce_tech"].split("|") if t]
         rows.append({"origin": r["origin"], "us_rank": r["us_rank"], "platform": label(techs)})
