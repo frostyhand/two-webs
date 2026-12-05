@@ -34,7 +34,7 @@ Pilot precision for price flags was 0 of 7, so the rules are re-run on the same 
 - 135 pages on 41 sites (discovery picks slightly different pages run to run).
 - Every audited false alarm is cleared or no longer sampled: lollicup tier tables, 316publishing related item, letanneur variants (now `variants_mixed`), wuffes per-day prices (now no verdict), starbuds (excluded from the frame for main waves).
 - Two lollicup pages still fell back to a small, far-away price; a further rule drops any shown price read far from the title in under 20px type. After it, price flags = 0 of 80 measured pages. Cost: 5 pages that matched before now have no shown price, so recall drops a little.
-- Sale pages: 25 of 25 with a struck "was" price near the title carry no reference price in markup.
+- Sale pages: 24 of 24 (after the far-small rule) with a struck "was" price near the title carry no reference price in markup.
 - The addmotor "not available in United States" page still reads as in stock, because its add-to-cart button stays enabled. A new `unavailable_text` signal now counts as out of stock regardless of the button; it needs a crawl to test.
 
 Reading: on this pilot, real price gaps between markup and page are rare (0 confirmed of about 80). The Black Friday panel found 57 real ones in 986 pages (5.8%), so the main panel needs its full size to measure the rate. The sale-price gap (struck price missing from markup) is large and consistent.
