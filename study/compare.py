@@ -67,7 +67,10 @@ def stock_verdict(rec: dict) -> str | None:
         return "markup_out_page_in"
     if not (all_in or all_out):
         return "variants_mixed"
-    return "agree_or_unclear"
+    # Rule 5: no readable shown stock (no cart control, no sold-out wording) is not measured, not agreement.
+    if (all_in and shown_in) or (all_out and shown_out):
+        return "agree"
+    return "unclear"
 
 
 def json_verdict(rec: dict) -> str | None:
