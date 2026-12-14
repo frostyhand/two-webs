@@ -1,5 +1,7 @@
 # Two Webs: product-page discovery and/or a measurement wave, from US GitHub-hosted runners.
-# Every shard checks its own vantage point first and stops if it is not in the US.
+# Every shard checks its own vantage point first and stops if it is not in the US or not on the
+# required runner network (default AS8075, Microsoft; see PROTOCOL.md deviation 1). A shard stopped
+# by the network check is rerun until it lands on that network (`gh run rerun <id> --failed`).
 # Outputs are uploaded as artifacts; nothing is committed back.
 name: Two Webs wave
 
@@ -20,6 +22,10 @@ on:
         description: "Optional fixed page panel (e.g. data/panel-WA.csv): re-measure it, skip discovery (W-B, W-C)"
         required: false
         default: ""
+      network:
+        description: "Required runner network (ASN, e.g. AS8075), or any"
+        required: false
+        default: "AS8075"
 
 permissions:
   contents: read
@@ -39,6 +45,7 @@ jobs:
       wave: ${{ steps.s.outputs.wave }}
       shops: ${{ steps.s.outputs.shops }}
       panel: ${{ steps.s.outputs.panel }}
+      network: ${{ steps.s.outputs.network }}
     steps:
       - id: s
         env:
@@ -46,11 +53,14 @@ jobs:
           SHOPS: ${{ inputs.shops }}
           SHARDS: ${{ inputs.shards }}
           PANEL: ${{ inputs.panel }}
+          NETWORK: ${{ inputs.network }}
         run: |
           [[ "$WAVE" =~ ^[A-Za-z0-9_-]{1,20}$ ]] || { echo "bad wave"; exit 1; }
           [[ "$SHOPS" =~ ^data/[A-Za-z0-9_-]{1,40}\.csv$ ]] || { echo "bad shops path"; exit 1; }
           [[ "$SHARDS" =~ ^([1-9]|1[0-9]|20)$ ]] || { echo "bad shards"; exit 1; }
           [[ -z "$PANEL" || "$PANEL" =~ ^data/[A-Za-z0-9_-]{1,40}\.csv$ ]] || { echo "bad panel path"; exit 1; }
+          [[ "$NETWORK" =~ ^(AS[0-9]{1,10}|any)$ ]] || { echo "bad network"; exit 1; }
+          echo "network=$NETWORK" >> "$GITHUB_OUTPUT"
           echo "panel=$PANEL" >> "$GITHUB_OUTPUT"
           echo "wave=$WAVE" >> "$GITHUB_OUTPUT"
           echo "shops=$SHOPS" >> "$GITHUB_OUTPUT"
@@ -74,9 +84,18 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt && python -m playwright install --with-deps chrome
+      - run: pip install -r requirements.txt
       - name: Vantage point
-        run: python study/vantage.py results/$W/vantage-$I.json
+        env:
+          NETWORK: ${{ needs.setup.outputs.network }}
+        run: python study/vantage.py results/$W/vantage-$I.json --network "$NETWORK"
+      - name: Install Chrome
+        run: |
+          for t in 1 2 3; do
+            python -m playwright install --with-deps chrome && exit 0
+            echo "install attempt $t failed; retrying"; sleep $((t * 30))
+          done
+          exit 1
       - name: Shard the shop list
         if: needs.setup.outputs.panel == ''
         run: |

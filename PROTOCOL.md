@@ -54,7 +54,7 @@ Rule flags are not findings until audited: each primary rate is reported raw and
 Hand audit: Black Friday W0 audit (57 real mismatches on 31 stores) plus a new stratified sample of about 400 flagged and 200 unflagged pages, screenshots kept. Precision and recall with Wilson 95% intervals. The user reviews a 50-page subsample.
 
 ## Waves
-W-A mid Dec 2026, W-B 26 to 29 Dec (post-Christmas sales), W-C mid Jan 2027. US GitHub runners that check their own location. W-A runs as two dispatches, WA1 and WA2, on `data/frame-part-1.csv` and `data/frame-part-2.csv` (the frame shuffled with seed 20261205 and split in two), 20 shards each, so each runner handles about 470 shops inside the time limit.
+W-A mid Dec 2026, W-B 26 to 29 Dec (post-Christmas sales), W-C mid Jan 2027. US GitHub runners that check their own location. W-A runs as two dispatches, WA1 and WA2, on `data/frame-part-1.csv` and `data/frame-part-2.csv` (the frame shuffled with seed 20261205 and split in two), 20 shards each, so each runner handles about 470 shops inside the time limit. WA3 rediscovers the shops from WA1 and WA2 shards that ran on Amazon runners (deviation 1).
 
 ## Harm model
 Dollar difference per page, signed from the shopper's side; mapped to the rule each class would breach if shown to a human (FTC Act s5, 16 CFR 233, CA SB 478, CA BPC return-policy posting). Exploit model: bait price in markup, other price on render.
@@ -72,4 +72,4 @@ A shop is named only for a hand-verified mismatch that is still live within 48 h
 - Fixed page panel for W-B and W-C (4a) and the two-part W-A dispatch.
 
 ## Deviations log
-(none yet)
+1. Runner network (14 Dec 2026, after W-A, before any analysis of P1 to P3). GitHub assigned WA1 and WA2 shards to two kinds of runner: 20 shards on Amazon networks (AS16509, AS14618) and 20 on Microsoft (AS8075). Shops walled discovery for 56% of shops from Amazon runners against 19% from Microsoft runners (0.36 against 1.81 panel pages per shop), while page-level verdicts agreed (markup and shown price differ on 8.4% and 7.1% of measured pages). Left alone, the panel would over-represent shops that happened to draw a Microsoft runner, and W-B and W-C walls would change with the runner a shard draws. Change: every wave now requires the runner network AS8075 (workflow input `network`, checked by `study/vantage.py`; a shard on another network stops before measuring and is rerun). The 9,385 shops from the 20 Amazon shards (`data/frame-rediscover.csv`) are rediscovered and measured as WA3 on Microsoft runners. `data/panel-WA.csv` is the WA1 and WA2 pages from Microsoft shards plus the WA3 pages; W-A results for those shops are read from the same runs. The Amazon-shard results are kept unchanged and reported as an exploratory comparison: because shops were assigned to shards at random, the wall rates by network compare like with like.

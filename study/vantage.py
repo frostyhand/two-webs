@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Record where a crawl runs from (country, region, network) and refuse to go on outside the US.
 
-Usage: python study/vantage.py results/us/vantage-named.json
+Usage: python study/vantage.py results/us/vantage-named.json [--network AS8075]
+
+With --network, also refuse to go on unless the runner's network (ASN) is that one: discovery
+walls depend on the runner's cloud (PROTOCOL.md, deviation 1), so every wave runs from one network.
 """
 import json
 import sys
@@ -17,7 +20,13 @@ SOURCES = [
 
 
 def main():
-    out = Path(sys.argv[1])
+    args = sys.argv[1:]
+    want = None
+    if "--network" in args:
+        k = args.index("--network")
+        want = args[k + 1]
+        del args[k:k + 2]
+    out = Path(args[0])
     out.parent.mkdir(parents=True, exist_ok=True)
     rec = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     for url, pick in SOURCES:
@@ -33,6 +42,8 @@ def main():
     print(json.dumps(rec))
     if rec.get("country") != "US":
         sys.exit(f"vantage point is {rec.get('country')!r}, not US; stopping")
+    if want and want != "any" and (rec.get("network") or "").split(" ")[0] != want:
+        sys.exit(f"runner network is {rec.get('network')!r}, not {want}; stopping (rerun the job)")
 
 
 if __name__ == "__main__":
