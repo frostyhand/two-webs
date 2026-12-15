@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+142,yes,,39,69,in,default tier is buy1get3 (ref 207); single tier 39 ref 69 used
+139,yes,,119.80,164.75,in,
+433,yes,,29.25,45,out,
+112,yes,,65,166,in,
+213,yes,,52.49,69.99,in,colors priced differently; Espresso selected
+554,yes,,,,unclear,no price shown; select style for availability; popup
+135,yes,,10,,in,starts at 10; screenshot is newsletter popup
+501,no,fetch failed,,,,
+148,yes,,4200,,in,
+235,yes,,74,100.95,in,USPS employees only
+449,yes,,13149,14610,in,reserve with 500 deposit; Maine delivery only
+553,yes,,97.99,116.99,in,card title Search is a scrape artefact; page matches URL
+217,yes,,,,out,sold out; no price shown
+151,yes,,,,unclear,available at retailers only; no price
+581,yes,,27.95,,in,
+336,yes,,1459.52,,out,says out of stock with pre-order button
+387,yes,,24,,in,buy 1 tier selected
+172,yes,,18.97,21.92,in,list price 39.99 also struck
+100,yes,,34.95,,in,
+279,yes,,,,unclear,range 76.98 to 82.98; size not selected
+286,yes,,44.95,,in,
+39,yes,,9.99,12.99,in,
+489,yes,,199.99,,in,
+395,yes,,549,,in,pale cart button is theme styling
+284,yes,,89.95,,out,total available 0
+164,yes,,12.60,18,out,
+385,yes,,115.95,199,in,
+253,yes,,40,,in,
+564,yes,,130,,in,
+338,yes,,25.59,,in,price per sheet (34.12 per sqft); discontinued
+555,yes,,60,,in,
+587,yes,,145,,in,
+591,yes,,12,,in,
+121,yes,,5.99,,in,
+270,yes,,85,,in,banner says no Xmas delivery
+471,no,fetch failed,,,,
+547,yes,,112.49,149.99,in,
+238,yes,,39,,in,19.50 with 39 struck is the -50% on 2+ items tier
+346,yes,,99,,in,prescription required to ship
+208,yes,,39,,in,popup overlay
+507,yes,,80,,in,
+466,yes,,67.99,79.99,in,
+363,yes,,349,,out,popup says not available in United States
+321,yes,,,,out,in vault; not available; no price
+199,yes,,,,unclear,subscription only 79.20/kit with 88 struck
+189,yes,,0.85,,in,
+66,yes,,8.99,22,out,
+295,yes,,3199,3999,in,optics plate option required
+544,yes,,,,out,discontinued; no price
+106,yes,,19.99,24.99,in,
+431,yes,,0.99,2.99,out,
+377,yes,,587.99,,unclear,where to buy only; no cart
+28,yes,,119.99,149.99,in,
+414,no,fetch failed,,,,
+76,yes,,69.95,230,in,
+516,yes,,1900,,in,options required
+181,yes,,1.80,,in,
+561,yes,,3.29,,in,
+153,yes,,9.99,26.95,in,
+317,yes,,24.95,,in,
+515,yes,,300,,in,
+205,yes,,146.40,183,in,product is itself a bundle
+18,yes,,32.95,139.95,in,
+579,yes,,8.99,,out,
+268,no,fetch failed,,,,
+300,yes,,,,out,no longer for sale
+394,yes,,50,,out,
+69,yes,,136,302.95,in,size not chosen
+514,yes,,16.98,,out,sold out with pre-order text
+312,yes,,2865,,out,
+595,yes,,24.99,,in,
+506,yes,,20.98,,out,
+396,yes,,72,110,out,
+36,yes,,22.49,44.99,out,notify me only
+265,yes,,99.99,,in,URL says 5-pack but page shows 2 Pack; image banner 89.99
+72,yes,,124.95,420,in,
+107,yes,,499.99,699.99,in,popup overlay
+548,yes,,175,,out,notify me only
+585,yes,,64.99,,in,
+356,yes,,16.50,,in,
+67,yes,,47.99,73.99,in,
+551,yes,,11.95,,in,
+534,yes,,,,in,only per-serving prices shown
+509,yes,,104.85,,in,
+110,yes,,4,8,in,
+437,yes,,98.10,109,in,
+392,yes,,29.99,89.97,in,smallest tier is 3 pairs (default)
+109,yes,,399,479,in,
+452,yes,,103.99,129.99,in,
+155,yes,,4,,in,
+344,yes,,272.95,,out,
+296,yes,,54.99,109.98,in,single robe tier; gift set 91.18 looks preselected
+166,yes,,374.25,499,in,
+289,yes,,45.99,55.99,in,
+291,yes,,,,out,discontinued; contact for pricing
+292,yes,,369.99,419.99,in,
+432,yes,,31.89,39.99,in,
+169,yes,,61.95,,in,default is subscribe 55.76; one-time 61.95
+245,yes,,99.95,,in,minimum order 12; subtotal 1199.40
+132,yes,,24.99,29.99,in,

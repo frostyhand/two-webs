@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+84,yes,,7.19,11.99,in,
+573,yes,,1.39,,in,
+159,yes,,1.79,5.95,in,
+130,yes,,16.00,18.95,in,
+563,yes,,,,out,"product block shows SOLD OUT instead of a price; 78 appears only in recently viewed strip"
+376,yes,,148.00,,out,
+330,yes,,45.00,,in,
+204,yes,,15.99,19.99,in,"popup hides option labels; selected option shows 15.99 with autoapplied sale over struck 19.99"
+37,yes,,23.23,41.99,in,
+479,no,fetch failed,,,,
+455,yes,,294.99,409.96,in,
+350,yes,,27.99,37.99,in,
+255,no,fetch failed,,,,
+421,no,age gate,,,,"21+ age gate overlays page; blurred price behind it"
+384,yes,,36.99,,in,"signup popup covers cart button"
+365,yes,,,,unclear,"range 975 to 1050 with no option selected"
+282,yes,,24,,in,
+131,yes,,41.69,69.50,out,"every size shown slashed as unavailable"
+445,yes,,38,50,in,
+229,no,age gate,,,,
+184,yes,,6.20,15.99,in,
+24,yes,,53.95,59.95,in,
+328,yes,,1198.88,,in,
+557,yes,,,,out,"no price shown; page says out of stock"
+197,yes,,87.58,344.00,in,
+460,yes,,185,215,in,
+12,yes,,189.99,399.99,out,
+187,yes,,76.99,82.99,in,
+588,yes,,49.97,,in,
+370,yes,,112.00,140.00,in,
+531,yes,,,,in,"no price shown in product block"
+214,yes,,106,125,unclear,"ships week of February 22 (pre-order style wording)"
+381,yes,,49.99,,in,"card title says Out Of Stock but page shows active Add to Cart"
+403,no,fetch failed,,,,
+519,yes,,3509,,in,"2632 is a with code price and excluded"
+41,yes,,49.99,89.95,out,"every size shown slashed as unavailable"
+1,yes,,26.95,30.99,in,
+126,yes,,29.90,,in,"one-time price; 26.91 is subscription"
+473,no,fetch failed,,,,
+79,yes,,14.95,79.95,in,
+162,yes,,29.99,,in,
+241,yes,,287.00,,unclear,"287 labelled Comp Value is the only non-code price; 229.60 with code excluded; preorder"
+518,yes,,198.45,,in,
+157,yes,,37.50,49.99,in,"popup covers cart button"
+454,yes,,96,138,in,"S to XL greyed; 2XL available"
+183,yes,,37.15,,in,"one-time price; 35.29 is subscribe and save"
+435,yes,,95.00,159.00,in,"After Discount 80.75 applies at checkout and is excluded"
+31,yes,,499,1000,in,
+339,yes,,17.00,,in,
+85,yes,,76,152,in,
+388,yes,,23.99,26.99,in,
+407,yes,,44261.00,46590.00,in,
+505,yes,,89.95,,out,
+545,yes,,5.49,,out,
+42,yes,,32.99,39.99,out,
+178,yes,,,,out,"no price shown; Sold Out in place of price"
+327,no,popup wall,,,,"full-screen popup hides the whole product block"
+379,yes,,3.99,,out,
+502,yes,,13.99,,in,
+261,yes,,18.00,26.00,in,
+127,yes,,235.99,539.99,out,"Notify me button and Out of Stock variant labels"
+294,yes,,36.00,,in,
+468,no,fetch failed,,,,
+38,yes,,39,108,in,"108 labelled Comp value"
+353,yes,,1.47,,in,"As low as 1.10 is a quantity tier; cart greyed only until a quantity is typed"
+40,yes,,579.00,579.00,in,"struck-through price equals current price"
+520,yes,,326.00,,in,
+13,yes,,49.99,120.00,in,
+202,yes,,82.99,,in,"30 pack per box price; purchase needs prescription upload"
+89,yes,,129.88,159.96,out,"page says 0 items available though cart buttons show"
+517,yes,,72.00,,in,
+180,yes,,69,,in,"one-time price; default subscription 62.10 excluded"
+393,yes,,70.00,,in,"price read from Add to Bag button behind popup"
+104,yes,,84.00,120.00,in,
+318,yes,,159.95,,in,
+420,yes,,59.95,79.95,in,
+176,no,fetch failed,,,,
+418,yes,,55.00,79.90,in,"default selection is 2 PCS bundle 69.90; single 55.00 used"
+475,no,fetch failed,,,,
+562,yes,,5.30,,in,
+310,yes,,0.68,,out,"Availability says Out of stock"
+143,yes,,31.99,,out,
+461,yes,,50,99.99,in,
+425,no,fetch failed,,,,
+274,yes,,39,,out,
+65,yes,,53.25,56.05,in,
+233,yes,,15,20,in,"default is buy 3 get 2 free bundle; 15 per scent struck 20"
+558,yes,,25.63,,in,
+101,yes,,24.00,,in,"one-time price; default subscription 21.00 excluded"
+227,no,age gate,,,,
+361,yes,,2864.50,3370.00,in,
+280,yes,,24.99,50.00,in,
+362,yes,,375,,in,"some sizes sold out; 6 and 10.5 to 12 available"
+576,yes,,12.99,,in,
+78,yes,,59.95,119.90,in,"default quantity option is 1+1 FREE"
+190,yes,,30.00,,in,"price per yard with quantity 1 yard"
+301,yes,,199.95,,in,
+25,yes,,20.99,40.99,in,
+80,yes,,41.99,59.99,in,
+345,yes,,4.99,,in,

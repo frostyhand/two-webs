@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+111,yes,,27.99,35.00,in,
+559,yes,,59.25,79,in,
+48,no,fetch failed,,,,
+308,yes,,12.50,19.00,in,
+596,yes,,10.95,,in,
+4,yes,,79.95,94.95,in,
+236,yes,,31.95,35.90,out,default 6 balls selected
+267,yes,,1599.99,,out,notify me when in stock; popup over screenshot
+382,yes,,5.00,10.00,in,
+366,no,fetch failed,,,,
+219,yes,,26.99,29.99,in,popup covers screenshot; default looks like 3-bag subscribe; one-time per bag 26.99
+246,yes,,70.99,,in,price per box for 30 Pk; default qty 24 boxes; rx upload purchase button
+254,yes,,36,48,unclear,automatic 25% off shown; size not selected and picker hidden by popup
+313,yes,,,,out,no price shown; out of stock
+409,yes,,3399.00,3799.00,out,option sold out
+593,yes,,3.75,,in,1oz default
+168,yes,,44.99,,unclear,default subscribe 40.49; one-time 44.99; only find a store button
+167,yes,,10.95,,in,card price 10.95; check/wire 9.97 for qty 1-19
+578,yes,,49.99,,in,
+91,no,fetch failed,,,,
+34,yes,,30.68,59.00,out,
+86,yes,,28.00,,in,
+293,yes,,98.00,,in,size not selected; sizes look available
+325,yes,,69.00,,in,
+324,yes,,56.10,66.00,in,
+287,no,age gate,,,,
+2,yes,,,,out,price hidden by popup; sold out
+15,yes,,390.00,770.00,in,
+210,yes,,39.95,60.00,in,buy 1 default ships and bills every 4 weeks
+552,yes,,1515,,out,
+343,yes,,56.00,80.00,in,size not selected; some sizes available
+224,yes,,959.99,,in,
+160,yes,,36.00,,in,default subscribe 4.99; one-time 36.00
+102,yes,,59.95,149.95,in,
+194,yes,,14.99,,in,
+483,yes,,9.25,,in,
+549,yes,,9.99,,in,
+476,no,fetch failed,,,,
+242,no,age gate,,,,
+228,yes,,50.00,,in,gift card default 50 denomination
+458,yes,,274.25,391.64,in,
+278,yes,,3.99,,in,
+582,yes,,4.99,,out,
+193,yes,,49.95,,in,default 3-month subscription 35.96/bottle; one-time 49.95
+211,yes,,4.99,,out,3.99 shown is 20% off with code TAKE20
+380,yes,,59.99,79.98,in,card title Play Your Way; page is Player's Handbook 5.5e at same URL
+99,yes,,1990.00,3900.00,in,
+529,yes,,59.00,,out,
+116,no,fetch failed,,,,
+137,yes,,5.00,,in,
+201,yes,,299.95,,in,6 pack 49.99 each; struck 62.49 is per cartridge; DF20 discount shown applied
+59,yes,,159.99,255.90,in,
+598,yes,,34.53,,in,qty 1 bulk table price; customization required
+500,no,fetch failed,,,,
+360,yes,,,,out,no price shown; out of stock
+51,yes,,,,in,subscription-only product 22.99 subscribe; start now 29.99
+71,yes,,24.00,32.00,in,one-time default
+248,no,collection page,,,,
+465,no,fetch failed,,,,
+521,yes,,5.95,,in,card title is footer slogan; cart button partly hidden by popup
+571,no,fetch failed,,,,
+572,yes,,99.99,119.97,in,
+513,yes,,182.99,,out,
+10,yes,,65.00,89.00,in,size not selected; most sizes available
+92,yes,,26.80,42.80,in,
+440,yes,,39.99,49.99,in,
+492,yes,,736.95,,in,
+93,no,popup wall,,,,
+390,yes,,59.99,,in,size not selected
+524,yes,,26.99,,in,email popup over page; age prompt text in DOM
+195,yes,,16.25,32.49,in,size not selected; A/B available
+538,yes,,,,in,no price shown on page
+333,yes,,125.00,,in,
+285,no,blocked,,,,
+192,yes,,59.00,,in,one-time 59.00; subscribe 53.10
+44,no,fetch failed,,,,
+98,yes,,9.88,17.00,unclear,deal post linking to Amazon
+348,yes,,5.00,,in,2 oz default
+234,yes,,35.00,,out,22.75 shown is 35% off with code FIREPLACE
+341,yes,,49.00,,in,default subscribe 41.65; buy once 49.00
+427,no,fetch failed,,,,
+400,yes,,247.50,330.00,out,
+447,yes,,64.00,128.00,out,
+411,yes,,189.99,479.99,in,size not selected; several sizes in stock
+26,yes,,249,499,in,extra 100 off with code ignored
+566,yes,,6.75,,in,
+144,yes,,,,unclear,from 344.40 and no color selected; 241.08 after automatic checkout coupon
+266,no,fetch failed,,,,
+77,yes,,10,45,in,
+569,yes,,39.00,,in,
+536,yes,,0,,in,free lesson
+108,yes,,54,78,in,size not selected; popup over picker
+188,yes,,,,in,starting at 9.29 per piece
+580,yes,,24.99,,in,
+453,no,fetch failed,,,,
+402,yes,,59.99,64.99,in,
+19,no,age gate,,,,
+23,yes,,4.99,36.90,in,size 9 selected
+417,yes,,,,out,price hidden by popup; sold out
+14,yes,,8.99,9.99,unclear,only buy on TikTok Shop button

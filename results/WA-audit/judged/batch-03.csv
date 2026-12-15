@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+478,yes,,54.95,,in,size grid not chosen
+20,yes,,11920,14900,in,
+436,yes,,124,154,in,
+81,yes,,89.99,165,in,extra 30% in cart not applied; size not chosen
+340,yes,,390,650,in,
+53,yes,,9.50,34.50,in,comparable value used as reference
+371,yes,,6,,in,2 for 10 offer ignored; card title blank
+511,no,fetch failed,,,,
+508,yes,,4.99,,in,
+491,yes,,64.99,,in,pack of 350 preselected
+540,yes,,0.38,,in,6in size preselected
+512,yes,,45,57.60,in,
+94,yes,,99.99,160,out,
+358,yes,,65,,in,
+592,yes,,15,,in,price only in screenshot
+584,yes,,49.99,69,in,
+364,yes,,26,,in,size not chosen
+441,yes,,19.99,29,in,
+298,yes,,1090,,in,
+448,yes,,10,24,in,
+271,yes,,10.99,,in,
+306,yes,,168,,in,cart greyed until size chosen; 248.40 is a pouch set bundle
+258,yes,,134.97,149.97,in,subscription 104.98 preselected; one-time 3-bottle price used; card title blank
+469,no,fetch failed,,,,
+406,yes,,199,275,in,159.20 with code ignored
+103,yes,,1135,2270,in,card title blank
+570,yes,,129.99,,in,
+191,yes,,512,640,unclear,popup hides cart button; est retail value 2560 not used
+17,yes,,429.99,739.99,in,coupon price ignored
+177,no,fetch failed,,,,
+83,no,fetch failed,,,,
+290,yes,,35,,in,
+496,no,fetch failed,,,,
+68,no,fetch failed,,,,
+251,yes,,39.99,49.99,in,
+35,yes,,19,105,out,XS preselected; all sizes sold out
+583,yes,,35.99,,out,
+305,yes,,,,out,no price shown
+161,no,fetch failed,,,,
+281,yes,,355,,in,MRP label is the current price
+413,no,login wall,,,,screenshot shows account access required; text had 24.71
+464,no,fetch failed,,,,
+212,yes,,25.10,,out,
+55,yes,,29.99,39.99,out,
+11,yes,,26.64,27.99,out,unavailable; card title blank
+326,no,fetch failed,,,,
+494,yes,,452,,out,
+216,yes,,7.20,12,in,
+206,yes,,20,45,in,
+560,no,fetch failed,,,,
+442,yes,,29.95,39.95,in,
+21,yes,,7.99,12.99,in,
+256,no,fetch failed,,,,
+264,yes,,41.30,129,in,59 label beside colour swatch ignored
+329,no,region gate,,,,access denied in your region
+369,yes,,26,,out,
+386,yes,,,,unclear,from 0.81 (struck 1.02) with no option chosen; 0 in stock shown
+482,no,fetch failed,,,,
+535,yes,,3195,,out,
+546,no,fetch failed,,,,
+311,yes,,11.99,,unclear,only Buy on Amazon in text; popup covers cart area
+537,yes,,42,,out,
+207,yes,,386.99,429.99,in,
+331,yes,,39.99,,in,URL says 12in but page and title are 13in sauteuse
+120,yes,,8,,in,one-time price
+456,yes,,68.50,115.50,in,
+467,yes,,19.98,24.99,out,
+133,yes,,55.90,,unclear,subscription 47.52 preselected; one-time 55.90 used; no cart button visible
+351,yes,,,,out,no price shown
+404,yes,,69.95,320,in,
+136,no,fetch failed,,,,
+314,yes,,,,out,no price shown
+568,no,fetch failed,,,,
+260,yes,,250.20,278,in,subscription 166.81 preselected; one-time option used
+503,yes,,56.95,,in,
+398,no,fetch failed,,,,
+64,yes,,6.99,8.99,in,
+87,yes,,139.99,209.99,in,
+96,yes,,25,45,in,price only in screenshot
+539,no,fetch failed,,,,
+303,yes,,119,,in,size not chosen
+525,yes,,14.99,,in,
+171,no,fetch failed,,,,
+150,yes,,24.99,,in,subscription 22.49 preselected; buy once price used
+527,no,fetch failed,,,,
+63,yes,,27.50,55,out,all sizes sold out
+273,yes,,59.99,,in,buy-5 tier preselected; single price used
+29,yes,,29.95,72.95,in,
+504,yes,,31.60,,in,
+54,no,age gate,,,,21+ gate covers page; text had 49 and 79
+459,yes,,34.99,39.99,in,cart greyed until size chosen
+244,yes,,168,,in,
+577,no,age gate,,,,21+ gate covers page; text had 12.99 non-member
+426,yes,,19.99,29.99,in,
+272,yes,,38.95,,in,25% off badge without amount
+349,yes,,34,,out,
+147,yes,,,,unclear,47.99 shown with subscribe preselected; one-time price not shown; only Subscribe Now button
+430,yes,,2.39,3.99,in,
+221,yes,,23.99,28.99,in,2-piece bundle preselected at 40.80; single piece price used
+220,yes,,15.97,19.95,in,member price 14.37 ignored

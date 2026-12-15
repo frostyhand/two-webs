@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+249,yes,,,,unclear,members only: Join to Unlock button; no price shown
+262,yes,,116,145,in,
+57,yes,,12.99,19.99,in,
+463,no,fetch failed,,,,
+218,yes,,14,,in,7 is a members price
+114,yes,,279,310,in,
+359,yes,,268,,in,no size selected; no size marked sold out
+223,no,fetch failed,,,,
+3,yes,,79.95,92,in,
+450,yes,,,,in,range 499.99-599.99 (was 599.99-699.99); no platform selected
+488,no,fetch failed,,,,
+323,yes,,,,in,no price shown; URL and image are shipping protection
+6,yes,,349,399,out,
+391,yes,,10.99,,in,default is subscription 9.89; one-time 10.99
+550,no,fetch failed,,,,
+283,yes,,58.96,,in,
+304,yes,,145.40,,in,login or register for your price
+231,yes,,75,,in,
+118,yes,,12.50,25,in,size 8 preselected
+594,yes,,19.95,,in,
+410,no,blank page,,,,screenshot blank; text has description only
+198,yes,,49,,in,card title is a reviewer name; default is 3-month subscription; one pouch one-time 49
+243,no,fetch failed,,,,
+428,yes,,49.48,72.98,in,prices shown with comma decimals
+263,yes,,89.99,99.99,unclear,starting at price; cart control not visible
+405,yes,,16.63,19.80,in,
+247,yes,,,,in,range 156.36-161.89 (was 240.55-249.05); no color or size selected
+8,yes,,15,29,in,
+541,no,fetch failed,,,,
+309,yes,,,,out,sold out; no price shown
+556,yes,,22,,in,
+439,yes,,1000,1250,out,
+74,yes,,72,120,in,
+470,no,fetch failed,,,,
+533,yes,,75,,in,
+401,no,age gate,,,,21+ overlay; 230 with 280 struck visible behind
+354,yes,,128,,in,
+173,no,fetch failed,,,,
+484,yes,,24.99,,out,
+372,yes,,,,out,out of stock; no price shown
+367,yes,,,,in,price not in text; screenshot covered by popup
+165,yes,,42.21,46.90,out,
+597,yes,,217.99,,in,
+140,yes,,9.95,40,in,
+481,no,fetch failed,,,,
+225,yes,,129.60,144,in,4 pack default per title; 32.40 per pair
+175,yes,,279.95,400,in,reference is MSRP
+170,yes,,2349,,in,1999 only with code FIG350
+599,yes,,,,unclear,subscription only: 10 per month after free trial
+232,yes,,30,37.50,in,
+408,yes,,104,129,in,no size selected
+123,yes,,109.99,134.99,in,
+443,yes,,29.99,64.95,in,
+297,yes,,58.75,,in,autoship 44.06 not counted
+50,yes,,16.79,23.99,in,
+186,yes,,19.10,,in,default 8-week subscription 11.46; one-time 19.10
+237,yes,,55.20,69,in,
+250,yes,,74,,in,
+429,no,fetch failed,,,,
+523,no,fetch failed,,,,
+49,yes,,25,,in,
+252,no,collection page,,,,shop-the-look page: charm 79 and chain 48-1018
+58,no,fetch failed,,,,
+316,yes,,78,,in,
+277,yes,,12,15,in,
+397,yes,,59,65,in,
+32,yes,,59.99,,in,default subscribe 38.76; buy once 59.99
+477,no,fetch failed,,,,
+451,yes,,13.95,17.95,out,
+119,yes,,19.99,28.99,in,checkout price 16.00 after automatic extra 20%
+16,no,age gate,,,,
+0,yes,,9.99,29.98,in,
+73,yes,,15,29,in,
+200,yes,,3.49,3.95,in,flavor picker total 0 until chosen; 3.49 per stick
+510,yes,,38,,out,
+122,yes,,29.95,33,in,default subscribe 26.96; one-time 29.95
+495,no,bot wall,,,,403 page in screenshot; text shows 90
+422,yes,,30.80,55,unclear,log in to purchase
+586,yes,,175,,in,
+438,yes,,24,59.99,in,
+334,yes,,,,out,gift redemption page; no price; size 7 out of stock
+45,yes,,1999,2199,in,special order only
+444,yes,,3.29,3.99,unclear,sign in to add to cart
+532,no,fetch failed,,,,
+355,yes,,48,,unclear,select styles for availability; cart greyed
+457,yes,,89.99,160,in,
+389,no,fetch failed,,,,
+412,yes,,52.64,89.99,in,
+154,yes,,259.20,288,in,
+215,yes,,5.99,,in,
+543,yes,,62,,in,81 value is not a reference price
+125,yes,,1.99,3.99,in,text labels swapped; screenshot shows 1.99 with 3.99 struck
+423,yes,,2995,3495,in,plus mandatory 199.95 puppy care fee
+138,yes,,,,in,amount picker 10-500; none selected
+82,yes,,78,128,out,
+335,yes,,9.09,12.99,out,per yard
+474,no,fetch failed,,,,
+146,yes,,163.34,,in,
+239,yes,,12,40,in,
+434,no,fetch failed,,,,

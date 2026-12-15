@@ -7,3 +7,7 @@ results/**/screens/
 .blindcheck
 paper/named*
 notes/private/
+results/WA-audit/review/
+results/WA-audit/handcheck.jsonl
+results/WA-audit/run.log
+results/WA-audit/cards/

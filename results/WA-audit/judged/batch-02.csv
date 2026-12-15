@@ -1,0 +1,101 @@
+i,readable,reason,price,reference_price,stock,note
+462,no,fetch failed,,,,
+337,yes,,29.00,,in,
+589,yes,,15.00,,in,
+415,yes,,76.70,117.99,in,price before width and height chosen
+203,yes,,56,100,in,two struck prices 80 and 100; 56 is after automatic 30% off
+240,no,blank page,,,,
+522,yes,,69,,out,color and sizes marked sold out
+179,yes,,5.00,,out,
+47,yes,,69.00,79.00,unclear,cart button greyed until color chosen
+5,yes,,44.50,49.50,in,member price 40.05 ignored
+257,no,fetch failed,,,,
+60,no,redirect home,,,,
+472,no,fetch failed,,,,
+182,yes,,23.99,,in,subscription preselected at 20.40; one-time price used
+332,yes,,29.99,39.99,in,
+222,yes,,25.99,42.90,in,
+375,yes,,31.99,59.00,in,2-bottle bundle and subscribe preselected; 1 bottle price used
+315,yes,,32.95,139.00,in,
+416,yes,,5.00,100.00,out,
+499,no,fetch failed,,,,
+307,yes,,700,,in,
+88,yes,,45.59,56.99,in,
+530,yes,,119.77,,in,
+152,yes,,53.99,,in,
+30,yes,,,,out,giveaway ended; only membership per-month prices
+158,yes,,39.99,,in,subscription preselected at 31.99; one-time price used
+43,yes,,18.90,38.00,out,cart button greyed (sold out) behind popup
+52,yes,,499.00,719.00,in,
+299,yes,,,,out,no price shown
+129,yes,,2200.00,3520.00,in,
+95,yes,,12.00,52.00,in,card title is cart drawer; page is Plum Petals Romper
+378,yes,,17.99,,in,
+61,yes,,36.10,72.20,in,
+156,yes,,12,16,out,
+196,yes,,,,unclear,from 571.19 (was 713.99); options not selected
+357,yes,,9.18,10.80,unclear,color not selected; cart button faded
+46,yes,,14.99,21.99,in,
+383,yes,,70.59,,in,cart discount not shown on page ignored
+302,yes,,14.99,,in,"no variant preselected; button reads select variant; adjudicated 15 Dec: variants available, size not chosen = in (same rule as batches 03 and 05)"
+288,yes,,9.99,,out,
+352,yes,,69.89,,in,
+498,no,fetch failed,,,,
+209,yes,,,,unclear,range 30.15 to 33.57; color not selected
+115,yes,,15.00,86.00,in,
+70,yes,,27.96,34.95,in,
+319,no,blank page,,,,
+174,yes,,21.99,,out,
+22,no,fetch failed,,,,
+446,yes,,34,42,in,
+117,yes,,59.99,84.99,in,
+259,yes,,78.40,152,in,extra 20% off shown as automatic
+75,yes,,44.99,49.99,out,
+27,yes,,449.99,624.99,in,20-pack is the preselected variant
+480,yes,,120.00,,in,
+424,yes,,129.95,259.90,in,color required but cart button active
+320,yes,,14.99,,out,
+590,yes,,159.00,,in,
+113,yes,,24.50,89.00,unclear,size not selected; cart button reads select size
+149,yes,,12714.00,,in,
+128,yes,,395.20,494.00,in,per kit price; per sqft ignored
+230,yes,,65.40,109.00,in,
+490,yes,,39.98,,in,
+124,yes,,2199.00,4348.00,unclear,cart control not visible in capture
+226,yes,,,,in,only 149.7 per bag shown with 3-bag option preselected
+90,yes,,45,145,in,
+347,yes,,175,,in,"cart button reads select a size and is disabled; adjudicated 15 Dec: variants available, size not chosen = in (same rule as batches 03 and 05)"
+275,yes,,699.00,,in,
+565,yes,,40.00,,in,
+419,yes,,448.00,737.60,in,call to verify availability shown beside cart
+487,no,fetch failed,,,,
+497,yes,,6.50,12.99,in,
+526,yes,,118.97,169.95,in,
+542,yes,,26.97,,in,
+493,no,fetch failed,,,,
+105,yes,,45.00,80.00,in,
+374,yes,,58.00,,in,
+134,yes,,21.99,,in,subscribe preselected at 18.69; one-time price used
+322,yes,,89.99,205.00,in,
+567,yes,,12.00,,in,
+185,yes,,76.49,,in,subscribe appears preselected; title shows 61.19 over struck 76.49; one-time 76.49 used
+97,yes,,89.99,179.99,in,
+276,yes,,,,unclear,no option chosen; only 'as low as 8.00 per pound'
+574,yes,,,,out,no price shown; all materials sold out
+62,yes,,29.99,,in,subscription option 23.99 ignored
+399,yes,,22.99,,in,special order
+269,yes,,1026.99,1058.99,in,not stocked but orderable; cart active
+9,yes,,237.90,279.90,in,
+373,yes,,27.00,39.00,in,
+528,yes,,50.00,60.00,in,
+7,yes,,62.98,69.98,in,subscribe preselected at 52.48; one-time price for the 2-pack used
+575,yes,,15.00,,in,
+485,yes,,5.85,,in,
+56,yes,,8.99,10.99,in,
+342,yes,,160,,out,next drop early 2027; cart disabled
+486,no,bot wall,,,,
+33,yes,,41.99,55.99,in,estimated cart price 36.53 ignored
+163,yes,,,,unclear,only 7.07 per sq ft until dimensions entered
+145,yes,,,,out,range 35.00 to 50.00; no size chosen
+141,yes,,31.20,104.00,unclear,size not selected; button reads choose options
+368,yes,,1206.00,1340.00,out,page says out of stock but offers pre-order
